@@ -26,7 +26,7 @@ class TechnologyDiffusionLimitConstraint(GenericConstraint):
         .. math::
             \\Delta K_{h,p,y}\\leq
             d_{h,y}K^\\omega_{h,p,y}
-            +\\chi\\sum_{\\tilde h\\in\\tilde{\\mathcal H}}
+            +\\Delta y\\,\\chi\\sum_{\\tilde h\\in\\tilde{\\mathcal H}}
             K^{\\mathrm{prev}}_{\\tilde h,p,y}
             +k^{\\mathrm{add,free}}_h.
 
@@ -38,7 +38,8 @@ class TechnologyDiffusionLimitConstraint(GenericConstraint):
         \\mathcal H}}=\\{\\tilde h\\in\\mathcal H\\mid \\tilde h\\ne h\\}`) 
         whose reference carrier matches the target. The term is
         calculated at the target location; ``market_share_unbounded`` supplies
-        the coefficient :math:`\\chi`.
+        the annual coefficient :math:`\\chi`, which is granted once per year,
+        i.e., :math:`\\Delta y` times per investment period.
 
         Define the no-spillover knowledge stock as
 
@@ -67,7 +68,7 @@ class TechnologyDiffusionLimitConstraint(GenericConstraint):
             \\sum_p\\Delta K_{h,p,y}\\leq
             \\sum_p\\left[
             d_{h,y}K^0_{h,p,y}
-            +\\chi\\sum_{\\tilde h\\in\\tilde{\\mathcal H}}
+            +\\Delta y\\,\\chi\\sum_{\\tilde h\\in\\tilde{\\mathcal H}}
             K^{\\mathrm{prev}}_{\\tilde h,p,y}
             +k^{\\mathrm{add,free}}_h\\right].
 
@@ -90,7 +91,7 @@ class TechnologyDiffusionLimitConstraint(GenericConstraint):
         at location :math:`p`, including applicable knowledge spillover
         :math:`K^0_{h,p,y}`: depreciated installation-knowledge stock at
         location :math:`p` without node-to-node knowledge spillover
-        :math:`\\chi`: parameter which specifies the unbounded market share
+        :math:`\\chi`: parameter which specifies the annual unbounded market share
         :math:`K^{\\mathrm{prev}}_{h,p,y}`: capacity available before the
         current year's addition
         :math:`\\tilde{\\mathcal H}`: other technologies in the target
@@ -229,11 +230,13 @@ class TechnologyDiffusionLimitConstraint(GenericConstraint):
             "set_technologies",
             "set_other_technologies",
         ]
+        # the unbounded market share is granted once per year, i.e.,
+        # interval_between_years times per investment period
         market_share_unbounded = (
             market_share_unbounded.to_xarray()
             .broadcast_like(capacity_previous.lower)
             .fillna(0)
-        )
+        ) * interval_between_years
         mask_market_share_unbounded = market_share_unbounded != 0
         term_unbounded_addition = (
             (

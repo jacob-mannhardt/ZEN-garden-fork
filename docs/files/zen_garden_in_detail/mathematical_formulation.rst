@@ -441,8 +441,9 @@ The unbounded market share (``market_share_unbounded``), denoted by
 additional capacity-addition allowance based on the capacity available before
 the current addition for other technologies in the same technology class
 (excluding the target technology) with the same reference carrier. The
-allowance is calculated at the same location as the target technology. It is
-not knowledge spillover and does not use :math:`\omega`.
+allowance is calculated at the same location as the target technology and is
+granted once per year, i.e., :math:`\Delta y` times per investment period. It
+is not knowledge spillover and does not use :math:`\omega`.
 
 Knowledge spillover means that experience gained by installing a technology at
 one location can also support its deployment at other locations. For finite

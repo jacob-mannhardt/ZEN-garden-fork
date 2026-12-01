@@ -170,7 +170,9 @@ based on the capacity available before the current addition for technologies in
 the same technology class (excluding the considered technology) with the same
 reference carrier. For example, a value of 0.01 allows an addition equal to 1%
 of that capacity, even if the considered technology has no previous capacity
-of its own.
+of its own. The allowance is granted once per year, so with an
+``interval_between_years`` of :math:`\Delta y`, an addition of
+:math:`\Delta y\,\chi` times that capacity is allowed per investment period.
 
 4. The ``capacity_addition_unbounded`` (:math:`k^{\mathrm{add,free}}_h`, indexed by each technology):
 The unbounded capacity addition allows for a fixed amount of capacity addition each investment step,
